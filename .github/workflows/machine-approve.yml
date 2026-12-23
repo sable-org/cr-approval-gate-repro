@@ -1,0 +1,14 @@
+name: machine-user approve on CodeRabbit approval
+on:
+  pull_request_review:
+    types: [submitted]
+permissions: {}
+jobs:
+  approve:
+    if: github.event.review.state == 'approved' && github.event.review.user.login == 'coderabbitai[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Approve as machine user
+        env:
+          GH_TOKEN: ${{ secrets.MACHINE_USER_TOKEN }}
+        run: gh pr review "${{ github.event.pull_request.number }}" --approve --repo "${{ github.repository }}" --body "Auto-approved by machine user after CodeRabbit approval."
